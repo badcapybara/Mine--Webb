@@ -3,239 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <meta name="description" content="Dhanalakshmi is a web designer and developer in Chennai. Selected work, about and contact.">
+    <meta name="theme-color" content="#f7f6f3">
+    <meta property="og:title" content="Dhanalakshmi, Web Designer and Developer">
+    <meta property="og:description" content="Selected work and about Dhanalakshmi, a web designer and developer in Chennai.">
+    <meta property="og:type" content="website">
+    <title>Dhanalakshmi, Web Designer and Developer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='30'%20fill='%23a12752'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='13'%20fill='none'%20stroke='%23f7f6f3'%20stroke-width='5'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
-    <title>Portfolio Website</title>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-    <a href="#home" class="logo">Dhanalakshmi</a>
+    <header class="site-header">
+        <div class="bar">
+            <a class="wordmark" href="#top">Dhanalakshmi</a>
 
-    <nav class="navbar">
-        <ul>
-            <li><a href="#home" class="active">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">
+                <span class="menu-toggle__text">Menu</span>
+            </button>
 
-    <div id="menu-bar" class="fas fa-bars"></div>
-</header>
-
-<section class="home" id="home">
-    <div class="home-img">
-        <img src="selfiee.jpeg" alt="Profile Image">
-    </div>
-
-    <div class="home-content">
-        <h1>Hi, It's <span>Dhanalakshmi</span></h1>
-
-        <h3 class="typing-text">
-            I'm a <span></span>
-        </h3>
-
-        <p>
-            I'm a web designer and a passionate developer who constantly works on improving skills in day-to-day life.
-            I enjoy designing clean, modern interfaces and turning ideas into real, functional web experiences.
-            With a strong interest in full-stack development, I aim to design and build applications the way a complete
-            full-stack developer does — focusing on both user experience and solid functionality.
-        </p>
-
-        <div class="social-icons">
-            <a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank">
-                <i class="fa-brands fa-linkedin"></i>
-            </a>
-            <a href="https://github.com/hertinycloud" target="_blank">
-                <i class="fa-brands fa-github"></i>
-            </a>
+            <nav id="nav" class="nav" aria-label="Primary">
+                <ul>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
         </div>
+    </header>
 
-        <a href="#contact" class="btn">Hire me</a>
-    </div>
-</section>
+    <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-name">
+            <div class="container">
+                <div class="hero__head">
+                    <h1 id="hero-name" class="hero__name">Dhanalakshmi</h1>
+                    <p class="hero__role">Web designer and developer<br>Chennai, India</p>
+                </div>
 
-<section class="services" id="services">
-    <h2 class="section-title">My Services</h2>
+                <div class="hero__body">
+                    <div class="hero__copy">
+                        <p class="hero__intro">
+                            I design and build calm, useful websites. I'm currently pursuing my
+                            bachelor's degree and taking on freelance and internship work while
+                            I learn full-stack development.
+                        </p>
+                        <ul class="hero__links">
+                            <li><a href="#work">View work</a></li>
+                            <li><a href="mailto:dhanakkrishnan72@gmail.com">Email</a></li>
+                            <li><a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank" rel="noopener">LinkedIn</a></li>
+                            <li><a href="https://github.com/hertinycloud" target="_blank" rel="noopener">GitHub</a></li>
+                        </ul>
+                    </div>
 
-    <div class="services-container">
-        <div class="service-box">
-            <i class="fa-solid fa-pen-nib"></i>
-            <h3>Web Design</h3>
-            <p>
-                I design clean, modern, and user-friendly interfaces with a strong focus on
-                visual aesthetics, usability, and responsive layouts.
-            </p>
-        </div>
-
-        <div class="service-box">
-            <i class="fa-solid fa-code"></i>
-            <h3>Web Development</h3>
-            <p>
-                I build functional and efficient websites using modern web technologies,
-                ensuring performance, accessibility, and clean code structure.
-            </p>
-        </div>
-
-        <div class="service-box">
-            <i class="fa-solid fa-layer-group"></i>
-            <h3>Full-Stack Learning Projects</h3>
-            <p>
-                I work on full-stack projects to continuously improve my skills, integrating
-                frontend design with backend logic and real-world application flow.
-            </p>
-        </div>
-
-        <div class="service-box">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-            <h3>Responsive Design</h3>
-            <p>
-                I create responsive layouts that look great on all devices,
-                from desktops to tablets and mobile phones.
-            </p>
-        </div>
-    </div>
-</section>
-
-<section class="skills" id="skills">
-    <h2 class="section-title">My Skills</h2>
-
-    <div class="skills-container">
-        <div class="skill-box">
-            <i class="fa-brands fa-figma"></i>
-            <h3>Figma</h3>
-            <p>
-                Designing wireframes, UI layouts, and interactive prototypes
-                with a focus on user experience and clean design systems.
-            </p>
-        </div>
-
-        <div class="skill-box">
-            <i class="fa-solid fa-palette"></i>
-            <h3>Web Design</h3>
-            <p>
-                Creating modern, responsive, and visually appealing website designs
-                using strong layout, color, and typography principles.
-            </p>
-        </div>
-
-        <div class="skill-box">
-            <i class="fa-solid fa-laptop-code"></i>
-            <h3>Software Development</h3>
-            <p>
-                Writing clean, structured code and continuously improving
-                problem-solving skills through real-world development projects.
-            </p>
-        </div>
-    </div>
-</section>
-
-<section class="education" id="education">
-    <h2 class="section-title">Education</h2>
-
-    <div class="education-container">
-        <div class="education-box">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <h3>Bachelor's Degree</h3>
-            <h4>Soka Ikeda College of Arts and Science for Women</h4>
-            <span>Chennai, Tamil Nadu</span>
-            <p>
-                I am currently pursuing my bachelor's degree, where I am building a strong
-                foundation in programming, software development, and web technologies,
-                while continuously improving my practical and technical skills.
-            </p>
-        </div>
-    </div>
-</section>
-
-<section class="projects" id="projects">
-    <h2 class="section-title">My Projects</h2>
-
-    <div class="projects-container">
-
-        <div class="project-box">
-            <div class="project-thumbnail">
-                <img src="vehicle_project.png" alt="AutoCarePro Project Screenshot">
+                    <figure class="hero__media reveal">
+                        <img src="selfiee.jpeg" alt="Portrait of Dhanalakshmi"
+                             width="720" height="521" fetchpriority="high" decoding="async">
+                    </figure>
+                </div>
             </div>
-            <h3>AutoCarePro – Vehicle Service Portal</h3>
-            <p>
-                A full-featured vehicle service portal with user, admin, and employee login panels.
-                Includes service booking, OEM parts tracking, and a modern responsive UI.
-            </p>
-            <p class="tech">
-                <strong>Technologies:</strong> HTML, CSS, JavaScript, ASP.NET
-            </p>
-        </div>
+        </section>
 
-        <div class="project-box">
-            <div class="project-thumbnail">
-                <img src="grocerylandingpage.png" alt="FreshDrop Grocery Landing Page Screenshot">
+        <section class="work" id="work" aria-labelledby="work-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <h2 id="work-title" class="h2">Selected work</h2>
+                    <p class="section-note">Two projects I designed and built.</p>
+                </header>
+
+                <div class="work-grid">
+                    <article class="project reveal">
+                        <figure class="project__media">
+                            <img src="vehicle_project.png" alt="AutoCarePro vehicle service portal interface"
+                                 width="1869" height="876" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="project__body">
+                            <h3 class="h3">AutoCarePro</h3>
+                            <p class="project__desc">
+                                A vehicle service portal with separate panels for customers, staff
+                                and admins. Service booking, OEM parts tracking and a responsive interface.
+                            </p>
+                            <p class="project__meta">HTML, CSS, JavaScript, ASP.NET</p>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <figure class="project__media">
+                            <img src="grocerylandingpage.png" alt="FreshDrop grocery landing page"
+                                 width="1878" height="854" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="project__body">
+                            <h3 class="h3">FreshDrop</h3>
+                            <p class="project__desc">
+                                A grocery delivery landing page with product listings, scroll
+                                animation and a dark, responsive layout.
+                            </p>
+                            <p class="project__meta">HTML, CSS, JavaScript</p>
+                        </div>
+                    </article>
+                </div>
             </div>
-            <h3>FreshDrop – Grocery Landing Page</h3>
-            <p>
-            A grocery delivery landing page built with HTML, CSS, and JavaScript, featuring product listings, smooth animations, and a clean dark-themed responsive design.
-            </p>
-            <p class="tech">
-                <strong>Technologies:</strong> HTML, CSS, JavaScript
-            </p>
+        </section>
+
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="container about__grid">
+                <div class="about__copy">
+                    <h2 id="about-title" class="h2">About</h2>
+                    <p>
+                        I'm Dhanalakshmi, a web designer and developer based in Chennai. I care about
+                        the details that make a page feel effortless: readable type, honest spacing
+                        and interfaces that don't need explaining.
+                    </p>
+                    <p>
+                        I'm currently studying at Soka Ikeda College of Arts and Science for Women.
+                        Outside coursework, I build full-stack projects to close the gap between
+                        design and code.
+                    </p>
+                </div>
+
+                <dl class="facts reveal">
+                    <div class="facts__row">
+                        <dt>Based in</dt>
+                        <dd>Chennai, India</dd>
+                    </div>
+                    <div class="facts__row">
+                        <dt>Studying</dt>
+                        <dd>Bachelor's degree at Soka Ikeda College</dd>
+                    </div>
+                    <div class="facts__row">
+                        <dt>Focus</dt>
+                        <dd>Web design and full-stack development</dd>
+                    </div>
+                    <div class="facts__row">
+                        <dt>Tools</dt>
+                        <dd>Figma, HTML, CSS, JavaScript, ASP.NET</dd>
+                    </div>
+                    <div class="facts__row">
+                        <dt>Currently</dt>
+                        <dd>Open to freelance and internship work</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="container contact__grid">
+                <div class="contact__copy">
+                    <h2 id="contact-title" class="h2">Contact</h2>
+                    <p>
+                        If you'd like to work together or just say hello, email is the best
+                        way to reach me.
+                    </p>
+                    <p class="contact__note">Open to freelance projects and internships.</p>
+                </div>
+
+                <ul class="contact__list reveal">
+                    <li>
+                        <span class="contact__label">Email</span>
+                        <a href="mailto:dhanakkrishnan72@gmail.com">dhanakkrishnan72@gmail.com</a>
+                    </li>
+                    <li>
+                        <span class="contact__label">Phone</span>
+                        <a href="tel:+916369372788">+91 63693 72788</a>
+                    </li>
+                    <li>
+                        <span class="contact__label">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank" rel="noopener">/in/dhanalakshmi-k</a>
+                    </li>
+                    <li>
+                        <span class="contact__label">GitHub</span>
+                        <a href="https://github.com/hertinycloud" target="_blank" rel="noopener">@hertinycloud</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__inner">
+            <p>&copy; 2026 Dhanalakshmi</p>
+            <p>Chennai, India</p>
+            <p>Built with HTML, CSS and JavaScript</p>
         </div>
+    </footer>
 
-    </div>
-</section>
-
-<section class="contact" id="contact">
-    <h2 class="section-title">Contact Me</h2>
-
-    <div class="contact-container">
-        <div class="contact-box">
-            <i class="fa-solid fa-envelope"></i>
-            <h3>Email</h3>
-            <p>
-                <a href="mailto:dhanakkrishnan72@gmail.com">
-                    dhanakkrishnan72@gmail.com
-                </a>
-            </p>
-        </div>
-
-        <div class="contact-box">
-            <i class="fa-solid fa-phone"></i>
-            <h3>Mobile</h3>
-            <p>
-                <a href="tel:6369372788">
-                    +91 63693 72788
-                </a>
-            </p>
-        </div>
-    </div>
-</section>
-
-<footer class="footer">
-    <p>© 2026 Dhanalakshmi | All Rights Reserved</p>
-</footer>
-
-<script>
-    const menuBar = document.getElementById('menu-bar');
-    const navbar = document.querySelector('.navbar');
-    const navLinks = document.querySelectorAll('nav a');
-
-    menuBar.addEventListener('click', () => {
-        navbar.classList.toggle('active');
-        menuBar.classList.toggle('fa-times');
-        menuBar.classList.toggle('fa-bars');
-    });
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navbar.classList.remove('active');
-            menuBar.classList.remove('fa-times');
-            menuBar.classList.add('fa-bars');
-        });
-    });
-</script>
-
+    <script src="script.js" defer></script>
 </body>
 </html>

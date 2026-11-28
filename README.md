@@ -6,7 +6,7 @@ This is my personal portfolio website created to showcase my skills, projects, a
 
 Visit my portfolio here:
 
-https://hertinycloud.github.io/Mine--Web/
+https://badcapybara.github.io/Mine--Webb/
 
 ## About Me
 
