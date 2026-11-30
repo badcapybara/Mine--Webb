@@ -31,6 +31,11 @@ if (header && toggle && nav) {
     });
 }
 
+const printButton = document.querySelector('.print-button');
+if (printButton) {
+    printButton.addEventListener('click', () => window.print());
+}
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reveals = document.querySelectorAll('.reveal');
 
