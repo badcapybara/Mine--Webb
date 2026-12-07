@@ -4,189 +4,424 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Dhanalakshmi is a web designer and developer in Chennai. Selected work, about and contact.">
-    <meta name="theme-color" content="#f7f6f3">
-    <meta property="og:title" content="Dhanalakshmi, Web Designer and Developer">
-    <meta property="og:description" content="Selected work and about Dhanalakshmi, a web designer and developer in Chennai.">
+    <meta name="theme-color" content="#0b0b09">
+    <meta property="og:title" content="Dhanalakshmi — Web Designer &amp; Developer">
+    <meta property="og:description" content="Design and development from Chennai. Selected work, about and contact.">
     <meta property="og:type" content="website">
-    <title>Dhanalakshmi, Web Designer and Developer</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='30'%20fill='%23a12752'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='13'%20fill='none'%20stroke='%23f7f6f3'%20stroke-width='5'/%3E%3C/svg%3E">
+    <meta property="og:site_name" content="Dhanalakshmi">
+    <meta property="og:url" content="https://badcapybara.github.io/Mine--Webb/">
+    <meta property="og:image" content="https://badcapybara.github.io/Mine--Webb/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Web designer &amp; developer — Dhanalakshmi, Chennai, India">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dhanalakshmi — Web Designer &amp; Developer">
+    <meta name="twitter:description" content="Design and development from Chennai. Selected work, about and contact.">
+    <meta name="twitter:image" content="https://badcapybara.github.io/Mine--Webb/og.png">
+    <meta name="twitter:image:alt" content="Web designer &amp; developer — Dhanalakshmi, Chennai, India">
+    <title>Dhanalakshmi — Web Designer &amp; Developer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b09'/%3E%3Crect x='9' y='9' width='46' height='46' fill='%23d7ff3f'/%3E%3Ctext x='32' y='45' font-family='Georgia, serif' font-size='37' font-style='italic' text-anchor='middle' fill='%230b0b09'%3ED%3C/text%3E%3C/svg%3E">
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script>document.documentElement.classList.add('js');</script>
+    <noscript>
+        <style>
+            .menu-button,
+            .menu {
+                display: none !important;
+            }
+
+            .site-header .clock {
+                display: none;
+            }
+
+            @media (max-width: 920px) {
+                .site-header {
+                    position: static;
+                }
+
+                .header__bar {
+                    display: flex;
+                    flex-wrap: wrap;
+                    height: auto;
+                    padding-block: 0.75rem;
+                    gap: 0.5rem 1rem;
+                }
+
+                .primary-nav {
+                    display: flex;
+                    flex: 1 0 100%;
+                    flex-wrap: wrap;
+                    gap: 0.35rem 1.25rem;
+                }
+
+                .primary-nav a {
+                    padding-block: 0.25rem;
+                }
+
+                .header__tools {
+                    display: none;
+                }
+            }
+        </style>
+    </noscript>
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <div class="grain" aria-hidden="true"></div>
+
     <header class="site-header">
-        <div class="bar">
-            <a class="wordmark" href="#top">Dhanalakshmi</a>
+        <div class="header__bar">
+            <a class="mark" href="#top" aria-label="Dhanalakshmi, back to top">
+                Dhanalakshmi<span class="mark__year" aria-hidden="true">©26</span>
+            </a>
 
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">
-                <span class="menu-toggle__text">Menu</span>
-            </button>
-
-            <nav id="nav" class="nav" aria-label="Primary">
-                <ul>
-                    <li><a href="#work">Work</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="resume.html">Resume</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+            <nav class="primary-nav" aria-label="Primary">
+                <a href="#work" data-section-link>Work</a>
+                <a href="#about" data-section-link>About</a>
+                <a href="resume.html">Resume</a>
+                <a href="#contact" data-section-link>Contact</a>
             </nav>
+
+            <div class="header__tools">
+                <p class="availability"><span class="dot"></span>Open for work</p>
+                <p class="clock"><span data-clock>--:--</span><span class="clock__zone">IST</span></p>
+                <button class="menu-button" type="button" data-menu-open aria-expanded="false" aria-haspopup="dialog">
+                    <span>Menu</span>
+                    <span class="menu-button__icon" aria-hidden="true"><i></i><i></i></span>
+                </button>
+            </div>
         </div>
+        <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
     </header>
 
+    <dialog class="menu" id="menu" aria-label="Site menu">
+        <div class="menu__inner">
+            <div class="menu__top">
+                <a class="mark" href="#top" data-menu-link>Dhanalakshmi<span class="mark__year" aria-hidden="true">©26</span></a>
+                <button class="menu__close" type="button" data-menu-close>
+                    <span>Close</span>
+                    <span class="menu__close-icon" aria-hidden="true"><i></i><i></i></span>
+                </button>
+            </div>
+
+            <nav class="menu__nav" aria-label="Menu">
+                <a href="#work" data-menu-link><span>01</span>Work</a>
+                <a href="#about" data-menu-link><span>02</span>About</a>
+                <a href="resume.html"><span>03</span>Resume</a>
+                <a href="#contact" data-menu-link><span>04</span>Contact</a>
+            </nav>
+
+            <div class="menu__foot">
+                <p class="menu__status"><span class="dot"></span>Open for freelance &amp; internships</p>
+                <div class="menu__links">
+                    <a href="mailto:dhanakkrishnan72@gmail.com">Email</a>
+                    <a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/hertinycloud" target="_blank" rel="noopener">GitHub</a>
+                </div>
+                <p class="menu__place">Chennai, India — <span data-clock>--:--</span> IST</p>
+            </div>
+        </div>
+    </dialog>
+
     <main id="main">
-        <section class="hero" id="top" aria-labelledby="hero-name">
-            <div class="container">
-                <div class="hero__head">
-                    <h1 id="hero-name" class="hero__name">Dhanalakshmi</h1>
-                    <p class="hero__role">Web designer and developer<br>Chennai, India</p>
+        <section class="hero" id="top">
+            <div class="shell hero__shell">
+                <div class="hero__meta">
+                    <p class="eyebrow">Portfolio — 2026</p>
+                    <p class="eyebrow hero__meta-right">Designer &amp; developer, Chennai</p>
                 </div>
 
-                <div class="hero__body">
-                    <div class="hero__copy">
-                        <p class="hero__intro">
-                            I design and build calm, useful websites. I'm currently pursuing my
-                            bachelor's degree and taking on freelance and internship work while
-                            I learn full-stack development.
-                        </p>
-                        <ul class="hero__links">
-                            <li><a href="#work">View work</a></li>
-                            <li><a href="mailto:dhanakkrishnan72@gmail.com">Email</a></li>
-                            <li><a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank" rel="noopener">LinkedIn</a></li>
-                            <li><a href="https://github.com/hertinycloud" target="_blank" rel="noopener">GitHub</a></li>
-                        </ul>
-                    </div>
+                <h1 class="hero__title">
+                    <span class="hero__line"><span>Web <em>designer</em></span></span>
+                    <span class="hero__line hero__line--offset"><span><span class="amp">&amp;</span> <em>developer</em></span></span>
+                </h1>
 
-                    <figure class="hero__media reveal">
-                        <img src="selfiee.jpeg" alt="Portrait of Dhanalakshmi"
-                             width="720" height="521" fetchpriority="high" decoding="async">
-                    </figure>
+                <div class="hero__base">
+                    <p class="hero__intro">
+                        I'm Dhanalakshmi, a web designer and developer in Chennai. I build sites
+                        that load fast, read clearly and stay out of the way. I'm finishing a
+                        computer science degree and taking on freelance and internship work.
+                    </p>
+
+                    <dl class="spec" aria-label="Quick facts">
+                        <div class="spec__row">
+                            <dt>Status</dt>
+                            <dd><span class="dot"></span>Open for work</dd>
+                        </div>
+                        <div class="spec__row">
+                            <dt>Based</dt>
+                            <dd>Chennai, India</dd>
+                        </div>
+                        <div class="spec__row">
+                            <dt>Local time</dt>
+                            <dd><time data-clock>--:--</time> IST</dd>
+                        </div>
+                        <div class="spec__row">
+                            <dt>Studying</dt>
+                            <dd>Soka Ikeda College</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="hero__foot">
+                    <a class="scroll-cue" href="#work">
+                        <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+                        <span>Selected work</span>
+                    </a>
+                    <p class="coords">13.0827° N / 80.2707° E</p>
                 </div>
             </div>
         </section>
 
-        <section class="work" id="work" aria-labelledby="work-title">
-            <div class="container">
-                <header class="section-head reveal">
-                    <h2 id="work-title" class="h2">Selected work</h2>
-                    <p class="section-note">Two projects I designed and built.</p>
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+                <span class="ticker__group">
+                    Web design <b>✳</b> Front-end development <b>✳</b> Accessibility <b>✳</b> Design systems <b>✳</b> Available for freelance <b>✳</b> Chennai, India <b>✳</b>
+                </span>
+                <span class="ticker__group">
+                    Web design <b>✳</b> Front-end development <b>✳</b> Accessibility <b>✳</b> Design systems <b>✳</b> Available for freelance <b>✳</b> Chennai, India <b>✳</b>
+                </span>
+            </div>
+        </div>
+
+        <section class="section work" id="work">
+            <div class="shell">
+                <header class="section__head">
+                    <p class="index"><span>01</span> Work</p>
+                    <div class="section__headline">
+                        <h2 class="section__title">Selected <em>work</em></h2>
+                        <p class="section__note">
+                            Three builds, one of them this page.
+                            <span class="hover-only">Hover a row for a look.</span>
+                            Longer case studies on request.
+                        </p>
+                    </div>
                 </header>
 
-                <div class="work-grid">
-                    <article class="project reveal">
-                        <figure class="project__media">
-                            <img src="vehicle_project.png" alt="AutoCarePro vehicle service portal interface"
-                                 width="1869" height="876" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="project__body">
-                            <h3 class="h3">AutoCarePro</h3>
-                            <p class="project__desc">
-                                A vehicle service portal with separate panels for customers, staff
-                                and admins. Service booking, OEM parts tracking and a responsive interface.
-                            </p>
-                            <p class="project__meta">HTML, CSS, JavaScript, ASP.NET</p>
+                <div class="projects">
+                    <article class="project" data-project="auto">
+                        <div class="project__main">
+                            <span class="project__num">01</span>
+                            <div class="project__head">
+                                <h3 class="project__title">AutoCarePro</h3>
+                                <p class="project__desc">
+                                    A vehicle service portal with separate customer, staff and admin
+                                    panels. Service booking, OEM parts tracking and a responsive interface.
+                                </p>
+                                <ul class="project__tags" aria-label="Built with">
+                                    <li>ASP.NET</li>
+                                    <li>C#</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                            </div>
+                            <span class="project__year">2025</span>
                         </div>
+                        <figure class="project__thumb">
+                            <img src="vehicle_project.webp" alt="AutoCarePro vehicle service portal interface"
+                                 width="1500" height="703" loading="lazy" decoding="async">
+                        </figure>
                     </article>
 
-                    <article class="project reveal">
-                        <figure class="project__media">
-                            <img src="grocerylandingpage.png" alt="FreshDrop grocery landing page"
-                                 width="1878" height="854" loading="lazy" decoding="async">
-                        </figure>
-                        <div class="project__body">
-                            <h3 class="h3">FreshDrop</h3>
-                            <p class="project__desc">
-                                A grocery delivery landing page with product listings, scroll
-                                animation and a dark, responsive layout.
-                            </p>
-                            <p class="project__meta">HTML, CSS, JavaScript</p>
+                    <article class="project" data-project="fresh">
+                        <div class="project__main">
+                            <span class="project__num">02</span>
+                            <div class="project__head">
+                                <h3 class="project__title">FreshDrop</h3>
+                                <p class="project__desc">
+                                    A grocery delivery landing page with product listings, scroll
+                                    animation and a dark, responsive layout.
+                                </p>
+                                <ul class="project__tags" aria-label="Built with">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                            </div>
+                            <span class="project__year">2025</span>
                         </div>
+                        <figure class="project__thumb">
+                            <img src="grocerylandingpage.webp" alt="FreshDrop grocery delivery landing page"
+                                 width="1500" height="682" loading="lazy" decoding="async">
+                        </figure>
                     </article>
+
+                    <article class="project" data-project="self">
+                        <div class="project__main">
+                            <span class="project__num">03</span>
+                            <div class="project__head">
+                                <h3 class="project__title">Personal portfolio</h3>
+                                <p class="project__desc">
+                                    The page you're on. A type-led portfolio with hand-written HTML,
+                                    CSS and JavaScript. No frameworks and no build step.
+                                </p>
+                                <ul class="project__tags" aria-label="Built with">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                </ul>
+                            </div>
+                            <span class="project__year">2026</span>
+                        </div>
+                        <figure class="project__thumb project__thumb--self">
+                            <span>DK</span>
+                            <small>Portfolio / 2026</small>
+                        </figure>
+                    </article>
+                </div>
+
+                <p class="work__foot">
+                    Want the longer version? <a href="mailto:dhanakkrishnan72@gmail.com?subject=Case%20study%20request">Ask for a case study</a>.
+                </p>
+            </div>
+        </section>
+
+        <section class="section about" id="about">
+            <div class="shell">
+                <header class="section__head">
+                    <p class="index"><span>02</span> About</p>
+                    <div class="section__headline">
+                        <h2 class="section__title">A little <em>context</em></h2>
+                        <p class="section__note">The short version, for the people who skip to the bottom.</p>
+                    </div>
+                </header>
+
+                <div class="about__grid">
+                    <div class="about__main">
+                        <p class="about__lead" data-reveal>
+                            Most of what makes a website good is <em>invisible</em>. The words are
+                            readable. The page arrives before you notice. The buttons do what they say.
+                        </p>
+                        <p data-reveal>
+                            I'm Dhanalakshmi, a designer and developer based in Chennai. I study at
+                            Soka Ikeda College of Arts and Science for Women, and I spend the rest of
+                            my time building things for the web — from landing pages to full-stack
+                            coursework.
+                        </p>
+                        <p data-reveal>
+                            I like small type systems, honest spacing and markup that works without a
+                            manual. I'd rather ship something clear than something loud.
+                        </p>
+
+                        <div class="toolkit" data-reveal>
+                            <p class="eyebrow">Toolkit</p>
+                            <ul class="toolkit__list">
+                                <li>Figma</li>
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>ASP.NET</li>
+                                <li>C#</li>
+                                <li>SQL</li>
+                                <li>Git</li>
+                                <li>Accessibility</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <aside class="about__aside">
+                        <figure class="portrait" data-reveal>
+                            <img src="selfiee.jpeg" alt="Portrait of Dhanalakshmi" width="720" height="521" loading="lazy" decoding="async">
+                            <figcaption>
+                                <span>Fig. 01</span>
+                                <span>Chennai, India</span>
+                            </figcaption>
+                        </figure>
+
+                        <dl class="facts" data-reveal>
+                            <div class="facts__row">
+                                <dt>Based</dt>
+                                <dd>Chennai, India</dd>
+                            </div>
+                            <div class="facts__row">
+                                <dt>Studying</dt>
+                                <dd>B.Sc., Soka Ikeda College</dd>
+                            </div>
+                            <div class="facts__row">
+                                <dt>Focus</dt>
+                                <dd>Web design, front-end, full-stack</dd>
+                            </div>
+                            <div class="facts__row">
+                                <dt>Currently</dt>
+                                <dd>Open to freelance &amp; internships</dd>
+                            </div>
+                        </dl>
+                    </aside>
                 </div>
             </div>
         </section>
 
-        <section class="about" id="about" aria-labelledby="about-title">
-            <div class="container about__grid">
-                <div class="about__copy">
-                    <h2 id="about-title" class="h2">About</h2>
-                    <p>
-                        I'm Dhanalakshmi, a web designer and developer based in Chennai. I care about
-                        the details that make a page feel effortless: readable type, honest spacing
-                        and interfaces that don't need explaining.
-                    </p>
-                    <p>
-                        I'm currently studying at Soka Ikeda College of Arts and Science for Women.
-                        Outside coursework, I build full-stack projects to close the gap between
-                        design and code.
+        <section class="contact" id="contact">
+            <div class="shell contact__shell">
+                <div class="contact__meta">
+                    <p class="index index--ink"><span>03</span> Contact</p>
+                    <p class="contact__place">Chennai, India · <span data-clock>--:--</span> IST</p>
+                </div>
+
+                <div class="contact__main">
+                    <h2 class="contact__title">Have a project,<br>a role, or a <em>question?</em></h2>
+                    <p class="contact__lede">
+                        Email is the fastest way to reach me. I read everything — even the awkward
+                        first drafts.
                     </p>
                 </div>
 
-                <dl class="facts reveal">
-                    <div class="facts__row">
-                        <dt>Based in</dt>
-                        <dd>Chennai, India</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt>Studying</dt>
-                        <dd>Bachelor's degree at Soka Ikeda College</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt>Focus</dt>
-                        <dd>Web design and full-stack development</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt>Tools</dt>
-                        <dd>Figma, HTML, CSS, JavaScript, ASP.NET</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt>Currently</dt>
-                        <dd>Open to freelance and internship work</dd>
-                    </div>
-                </dl>
-            </div>
-        </section>
-
-        <section class="contact" id="contact" aria-labelledby="contact-title">
-            <div class="container contact__grid">
-                <div class="contact__copy">
-                    <h2 id="contact-title" class="h2">Contact</h2>
-                    <p>
-                        If you'd like to work together or just say hello, email is the best
-                        way to reach me.
-                    </p>
-                    <p class="contact__note">Open to freelance projects and internships.</p>
+                <div class="contact__email">
+                    <a class="email" href="mailto:dhanakkrishnan72@gmail.com">dhanakkrishnan72@gmail.com</a>
+                    <button class="copy" type="button" data-copy="dhanakkrishnan72@gmail.com">
+                        <span data-copy-label aria-live="polite">Copy email</span>
+                        <span class="copy__icon" aria-hidden="true">⧉</span>
+                    </button>
                 </div>
 
-                <ul class="contact__list reveal">
-                    <li>
-                        <span class="contact__label">Email</span>
-                        <a href="mailto:dhanakkrishnan72@gmail.com">dhanakkrishnan72@gmail.com</a>
-                    </li>
-                    <li>
-                        <span class="contact__label">Phone</span>
-                        <a href="tel:+916369372788">+91 63693 72788</a>
-                    </li>
-                    <li>
-                        <span class="contact__label">LinkedIn</span>
-                        <a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank" rel="noopener">/in/dhanalakshmi-k</a>
-                    </li>
-                    <li>
-                        <span class="contact__label">GitHub</span>
-                        <a href="https://github.com/hertinycloud" target="_blank" rel="noopener">@hertinycloud</a>
-                    </li>
-                </ul>
+                <div class="contact__foot">
+                    <ul class="contact__links">
+                        <li><a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/hertinycloud" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="tel:+916369372788">+91 63693 72788</a></li>
+                        <li><a href="resume.html">Resume <span aria-hidden="true">↗</span></a></li>
+                    </ul>
+                    <p class="contact__status"><span class="dot"></span>Available for freelance &amp; internships</p>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer__inner">
-            <p>&copy; 2026 Dhanalakshmi</p>
-            <p>Chennai, India</p>
-            <p>Built with HTML, CSS and JavaScript</p>
+    <div class="peek" data-peek aria-hidden="true">
+        <div class="peek__frame">
+            <figure class="peek__item" data-peek-item="auto">
+                <img src="vehicle_project.webp" alt="" loading="lazy" decoding="async">
+                <span class="peek__tag">AutoCarePro</span>
+            </figure>
+            <figure class="peek__item" data-peek-item="fresh">
+                <img src="grocerylandingpage.webp" alt="" loading="lazy" decoding="async">
+                <span class="peek__tag">FreshDrop</span>
+            </figure>
+            <figure class="peek__item peek__item--self" data-peek-item="self">
+                <span class="peek__monogram">DK</span>
+                <span class="peek__tag">Portfolio / 2026</span>
+            </figure>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="shell">
+            <div class="footer__top">
+                <p class="eyebrow">Dhanalakshmi — Portfolio 2026</p>
+                <p class="eyebrow">Chennai, India · <span data-clock>--:--</span> IST</p>
+                <p class="eyebrow">Set in Archivo, Instrument Serif &amp; Space Mono</p>
+            </div>
+
+            <p class="footer__mark" aria-hidden="true">Dhanalakshmi</p>
+
+            <div class="footer__bottom">
+                <p>© 2026 Dhanalakshmi. Built by hand.</p>
+                <p>No frameworks. No trackers. Just HTML, CSS and JavaScript.</p>
+                <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
         </div>
     </footer>
 
