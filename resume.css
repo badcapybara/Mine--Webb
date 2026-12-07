@@ -1,10 +1,11 @@
 /* =========================================================
-   Resume page
+   Resume page — light/yellow system
    ========================================================= */
 
 .resume-page {
-    padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 3.5rem));
-    padding-bottom: clamp(3rem, 7vw, 5.5rem);
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    background: var(--paper);
 }
 
 .resume-page > .shell {
@@ -23,7 +24,7 @@
 
 .resume-back {
     font-family: var(--mono);
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--muted);
@@ -31,7 +32,7 @@
 }
 
 .resume-back:hover {
-    color: var(--paper);
+    color: var(--ink);
 }
 
 .resume-bar__actions {
@@ -40,51 +41,20 @@
     gap: 0.5rem;
 }
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border: 1px solid var(--line-strong);
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--paper);
-    transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.btn:hover {
-    border-color: var(--acid);
-    color: var(--acid);
-}
-
-.btn--solid {
-    background: var(--acid);
-    border-color: var(--acid);
-    color: var(--ink);
-}
-
-.btn--solid:hover {
-    background: transparent;
-    color: var(--acid);
-}
-
 /* ---------- The sheet ---------- */
 
 .sheet {
     max-width: 980px;
     margin-inline: auto;
     padding: clamp(1.5rem, 4.5vw, 3.5rem);
-    background: #ece8db;
-    color: #141410;
-    border: 1px solid rgba(232, 228, 216, 0.22);
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: 12px 12px 0 var(--yellow);
 }
 
 .sheet a {
-    border-bottom: 1px solid rgba(20, 20, 16, 0);
+    border-bottom: 1px solid transparent;
     transition: border-color 0.2s ease;
 }
 
@@ -100,14 +70,14 @@
     font-size: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    color: #625e51;
+    color: var(--muted);
 }
 
 .sheet__kicker::after {
     content: "";
     flex: 1;
     height: 1px;
-    background: rgba(20, 20, 16, 0.18);
+    background: var(--line);
 }
 
 .sheet__title {
@@ -120,7 +90,7 @@
 }
 
 .sheet__name {
-    font-size: clamp(2.9rem, 7vw, 5.6rem);
+    font-size: clamp(2.9rem, 7vw, 5.2rem);
     font-weight: 600;
     line-height: 0.86;
     letter-spacing: -0.055em;
@@ -132,7 +102,7 @@
     font-style: italic;
     font-size: clamp(1.3rem, 2vw, 1.8rem);
     line-height: 1;
-    color: #4d493d;
+    color: var(--muted);
 }
 
 .sheet__contact {
@@ -141,11 +111,11 @@
     gap: 0.4rem 1.5rem;
     margin-top: clamp(1.25rem, 3vw, 2rem);
     padding-top: 0.9rem;
-    border-top: 1px solid rgba(20, 20, 16, 0.16);
+    border-top: 1px solid var(--line);
     font-family: var(--mono);
     font-size: 0.625rem;
     line-height: 1.5;
-    color: #3c392f;
+    color: var(--muted);
 }
 
 .sheet__contact li {
@@ -161,7 +131,7 @@
     grid-template-columns: 8.5rem minmax(0, 1fr);
     gap: 1.25rem 2.5rem;
     padding-block: clamp(1.25rem, 2.6vw, 1.75rem);
-    border-top: 1px solid rgba(20, 20, 16, 0.14);
+    border-top: 1px solid var(--line);
 }
 
 .r-label {
@@ -173,10 +143,10 @@
 .r-num {
     flex-shrink: 0;
     padding: 0.22rem 0.3rem;
-    background: #141410;
-    color: var(--acid);
+    background: var(--yellow);
+    color: var(--ink);
     font-family: var(--mono);
-    font-size: 0.5rem;
+    font-size: 0.575rem;
     line-height: 1;
     letter-spacing: 0.06em;
 }
@@ -193,7 +163,7 @@
     max-width: 68ch;
     font-size: 0.95rem;
     line-height: 1.55;
-    color: #2d2b24;
+    color: #3b3931;
 }
 
 .r-columns {
@@ -214,7 +184,7 @@
     gap: 0.25rem;
     font-size: 0.78rem;
     line-height: 1.45;
-    color: #3d3a31;
+    color: #4e4b42;
 }
 
 .r-list li {
@@ -229,13 +199,13 @@
     top: 0.58em;
     width: 4px;
     height: 4px;
-    background: #141410;
+    background: var(--ink);
 }
 
 .r-item + .r-item {
     margin-top: 1.25rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(20, 20, 16, 0.1);
+    border-top: 1px solid var(--line);
 }
 
 .r-item__head {
@@ -254,10 +224,10 @@
 
 .r-item__head span {
     font-family: var(--mono);
-    font-size: 0.55rem;
+    font-size: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #6a6658;
+    color: var(--muted);
 }
 
 .r-item p {
@@ -265,15 +235,15 @@
     margin-top: 0.4rem;
     font-size: 0.82rem;
     line-height: 1.5;
-    color: #3d3a31;
+    color: #4e4b42;
 }
 
 .r-item .r-meta {
     font-family: var(--mono);
-    font-size: 0.575rem;
+    font-size: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #6a6658;
+    color: var(--muted);
 }
 
 .sheet__foot {
@@ -283,19 +253,20 @@
     gap: 0.5rem 2rem;
     margin-top: 0.5rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(20, 20, 16, 0.16);
+    border-top: 1px solid var(--line);
     font-family: var(--mono);
-    font-size: 0.55rem;
+    font-size: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #6a6658;
+    color: var(--muted);
 }
 
 /* ---------- Page footer ---------- */
 
 .resume-footer {
     padding-block: 1.5rem;
-    border-top: 1px solid var(--line);
+    background: var(--charcoal);
+    color: var(--white);
 }
 
 .resume-footer .shell {
@@ -307,28 +278,32 @@
     font-family: var(--mono);
     font-size: 0.625rem;
     letter-spacing: 0.04em;
-    color: var(--muted);
+    color: rgba(255, 255, 255, 0.5);
 }
 
 .resume-footer a {
-    color: var(--paper);
+    color: var(--white);
     transition: color 0.25s ease;
 }
 
 .resume-footer a:hover {
-    color: var(--acid);
+    color: var(--yellow);
 }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 700px) {
     .resume-page {
-        padding-top: calc(var(--header-h) + 1.5rem);
+        padding-top: 1.5rem;
     }
 
     .resume-bar {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .sheet {
+        box-shadow: 6px 6px 0 var(--yellow);
     }
 
     .sheet__title {
@@ -355,6 +330,8 @@
     }
 }
 
+/* ---------- Print ---------- */
+
 @media print {
     @page {
         size: A4;
@@ -374,17 +351,15 @@
 
     .site-header,
     .menu,
-    .grain,
-    .peek,
     .skip-link,
     .resume-bar,
-    .resume-footer,
-    .scroll-progress {
+    .resume-footer {
         display: none !important;
     }
 
     .resume-page {
         padding: 0 !important;
+        background: #fff !important;
     }
 
     .resume-page > .shell {
@@ -399,6 +374,7 @@
         background: #fff;
         color: #000;
         border: 0;
+        box-shadow: none;
     }
 
     .sheet__kicker {

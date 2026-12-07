@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Resume of Dhanalakshmi, a web designer and developer in Chennai.">
-    <meta name="theme-color" content="#0b0b09">
+    <meta name="theme-color" content="#f6f3ea">
     <meta property="og:title" content="Resume — Dhanalakshmi">
     <meta property="og:description" content="Curriculum vitae: web design, front-end development and selected projects.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://badcapybara.github.io/Mine--Webb/resume.html">
-    <meta property="og:image" content="https://badcapybara.github.io/Mine--Webb/og.png">
+    <meta property="og:image" content="https://badcapybara.github.io/Mine--Webb/og-light.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://badcapybara.github.io/Mine--Webb/og.png">
+    <meta name="twitter:image" content="https://badcapybara.github.io/Mine--Webb/og-light.png">
     <title>Resume — Dhanalakshmi</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b09'/%3E%3Crect x='9' y='9' width='46' height='46' fill='%23d7ff3f'/%3E%3Ctext x='32' y='45' font-family='Georgia, serif' font-size='37' font-style='italic' text-anchor='middle' fill='%230b0b09'%3ED%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171714'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23f7b900'/%3E%3Ctext x='32' y='46' font-family='Georgia, serif' font-size='38' font-style='italic' text-anchor='middle' fill='%23171714'%3ED%3C/text%3E%3C/svg%3E">
     <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
@@ -28,21 +28,10 @@
                 display: none !important;
             }
 
-            .site-header .clock {
-                display: none;
-            }
-
-            @media (max-width: 920px) {
-                .site-header {
-                    position: static;
-                }
-
-                .header__bar {
-                    display: flex;
+            @media (max-width: 900px) {
+                .navbar__inner {
                     flex-wrap: wrap;
-                    height: auto;
                     padding-block: 0.75rem;
-                    gap: 0.5rem 1rem;
                 }
 
                 .primary-nav {
@@ -53,10 +42,10 @@
                 }
 
                 .primary-nav a {
-                    padding-block: 0.25rem;
+                    padding-block: 0.4rem;
                 }
 
-                .header__tools {
+                .navbar__tools {
                     display: none;
                 }
             }
@@ -67,57 +56,97 @@
 <body>
     <a class="skip-link" href="#resume">Skip to resume</a>
 
-    <div class="grain" aria-hidden="true"></div>
-
     <header class="site-header">
-        <div class="header__bar">
-            <a class="mark" href="index.html" aria-label="Dhanalakshmi, back to portfolio">
-                Dhanalakshmi<span class="mark__year" aria-hidden="true">©26</span>
-            </a>
+        <div class="topbar">
+            <div class="shell topbar__inner">
+                <a class="brand" href="index.html" aria-label="Dhanalakshmi, back to portfolio">
+                    <span class="brand__mark" aria-hidden="true">D</span>
+                    <span class="brand__text">
+                        <strong>Dhanalakshmi</strong>
+                        <small>Web designer &amp; developer</small>
+                    </span>
+                </a>
 
-            <nav class="primary-nav" aria-label="Primary">
+                <div class="topbar__contact">
+                    <a class="contact-item" href="tel:+916369372788">
+                        <span class="contact-item__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.5 4-2 1.5a14 14 0 0 0 5.9 5.9l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+                        </span>
+                        <span>
+                            <small>Call anytime</small>
+                            <strong>+91 63693 72788</strong>
+                        </span>
+                    </a>
+                    <a class="contact-item" href="mailto:dhanakkrishnan72@gmail.com">
+                        <span class="contact-item__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                        </span>
+                        <span>
+                            <small>Drop a line</small>
+                            <strong>dhanakkrishnan72@gmail.com</strong>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar" aria-label="Primary">
+        <div class="shell navbar__inner">
+            <a class="navbar__brand" href="index.html">Dhanalakshmi<span>©26</span></a>
+
+            <div class="primary-nav">
                 <a href="index.html#work">Work</a>
                 <a href="index.html#about">About</a>
+                <a href="index.html#process">Process</a>
                 <a href="resume.html" aria-current="page">Resume</a>
                 <a href="index.html#contact">Contact</a>
-            </nav>
+            </div>
 
-            <div class="header__tools">
-                <p class="availability"><span class="dot"></span>Open for work</p>
-                <p class="clock"><span data-clock>--:--</span><span class="clock__zone">IST</span></p>
+            <div class="navbar__tools">
+                <p class="availability"><span class="dot" aria-hidden="true"></span>Open for work</p>
+                <a class="nav-cta" href="mailto:dhanakkrishnan72@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
                 <button class="menu-button" type="button" data-menu-open aria-expanded="false" aria-haspopup="dialog">
                     <span>Menu</span>
                     <span class="menu-button__icon" aria-hidden="true"><i></i><i></i></span>
                 </button>
             </div>
         </div>
-    </header>
+    </nav>
 
     <dialog class="menu" id="menu" aria-label="Site menu">
         <div class="menu__inner">
             <div class="menu__top">
-                <a class="mark" href="index.html">Dhanalakshmi<span class="mark__year" aria-hidden="true">©26</span></a>
+                <a class="brand" href="index.html">
+                    <span class="brand__mark" aria-hidden="true">D</span>
+                    <span class="brand__text">
+                        <strong>Dhanalakshmi</strong>
+                        <small>Web designer &amp; developer</small>
+                    </span>
+                </a>
                 <button class="menu__close" type="button" data-menu-close>
                     <span>Close</span>
-                    <span class="menu__close-icon" aria-hidden="true"><i></i><i></i></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
                 </button>
             </div>
 
             <nav class="menu__nav" aria-label="Menu">
                 <a href="index.html#work"><span>01</span>Work</a>
                 <a href="index.html#about"><span>02</span>About</a>
-                <a href="resume.html" aria-current="page"><span>03</span>Resume</a>
-                <a href="index.html#contact"><span>04</span>Contact</a>
+                <a href="index.html#process"><span>03</span>Process</a>
+                <a href="resume.html" aria-current="page"><span>04</span>Resume</a>
+                <a href="index.html#contact"><span>05</span>Contact</a>
             </nav>
 
             <div class="menu__foot">
-                <p class="menu__status"><span class="dot"></span>Open for freelance &amp; internships</p>
+                <p class="menu__status"><span class="dot" aria-hidden="true"></span>Open for freelance &amp; internships</p>
                 <div class="menu__links">
                     <a href="mailto:dhanakkrishnan72@gmail.com">Email</a>
+                    <a href="tel:+916369372788">Phone</a>
                     <a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank" rel="noopener">LinkedIn</a>
                     <a href="https://github.com/hertinycloud" target="_blank" rel="noopener">GitHub</a>
                 </div>
-                <p class="menu__place">Chennai, India — <span data-clock>--:--</span> IST</p>
+                <p class="menu__place">Chennai, India</p>
             </div>
         </div>
     </dialog>
@@ -127,8 +156,11 @@
             <div class="resume-bar">
                 <a class="resume-back" href="index.html"><span aria-hidden="true">←</span> Back to portfolio</a>
                 <div class="resume-bar__actions">
-                    <a class="btn btn--solid" href="resume.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
-                    <button class="btn" type="button" data-print>Print</button>
+                    <a class="btn btn--yellow" href="resume.pdf" download>
+                        Download PDF
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+                    </a>
+                    <button class="btn btn--ghost" type="button" data-print>Print</button>
                 </div>
             </div>
 
@@ -146,7 +178,7 @@
                         <li><a href="tel:+916369372788">+91 63693 72788</a></li>
                         <li><a href="https://www.linkedin.com/in/dhanalakshmi-k-aba8553a9/" target="_blank" rel="noopener">linkedin.com/in/dhanalakshmi-k</a></li>
                         <li><a href="https://github.com/hertinycloud" target="_blank" rel="noopener">github.com/hertinycloud</a></li>
-                        <li><a href="index.html">badcapybara.github.io/Mine--Webb</a></li>
+                        <li><a href="https://badcapybara.github.io/Mine--Webb/">badcapybara.github.io/Mine--Webb</a></li>
                         <li>Chennai, India</li>
                     </ul>
                 </header>
@@ -287,7 +319,7 @@
     <footer class="resume-footer">
         <div class="shell">
             <p>© 2026 Dhanalakshmi</p>
-            <p>Chennai, India · <span data-clock>--:--</span> IST</p>
+            <p>Chennai, India</p>
             <a href="index.html">Portfolio <span aria-hidden="true">↗</span></a>
         </div>
     </footer>
