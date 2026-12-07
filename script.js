@@ -1,141 +1,123 @@
 (() => {
-    const $ = (selector, scope = document) => scope.querySelector(selector);
-    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* ---------- Menu ---------- */
 
-    /* ---------- Mobile menu ---------- */
+    const menu = document.getElementById('menu');
+    const openButton = document.querySelector('[data-menu-open]');
+    const closeButton = document.querySelector('[data-menu-close]');
 
-    const menu = $('#menu');
-    const openButton = $('[data-menu-open]');
-    const closeButton = $('[data-menu-close]');
+    if (menu && openButton) {
+        const openMenu = () => {
+            if (menu.open) return;
+            menu.showModal();
+            document.body.classList.add('menu-open');
+            openButton.setAttribute('aria-expanded', 'true');
+            closeButton?.focus({ preventScroll: true });
+        };
 
-    const openMenu = () => {
-        if (!menu || menu.open) return;
-        menu.showModal();
-        document.body.classList.add('menu-open');
-        openButton?.setAttribute('aria-expanded', 'true');
-    };
+        const closeMenu = () => {
+            if (menu.open) menu.close();
+        };
 
-    const closeMenu = () => {
-        if (!menu?.open) return;
-        menu.close();
-    };
-
-    if (menu) {
-        openButton?.addEventListener('click', openMenu);
+        openButton.addEventListener('click', openMenu);
         closeButton?.addEventListener('click', closeMenu);
 
         menu.addEventListener('close', () => {
             document.body.classList.remove('menu-open');
-            openButton?.setAttribute('aria-expanded', 'false');
-            openButton?.focus({ preventScroll: true });
+            openButton.setAttribute('aria-expanded', 'false');
+            openButton.focus({ preventScroll: true });
         });
 
-        $$('[data-menu-link]', menu).forEach((link) => {
+        menu.addEventListener('click', (event) => {
+            if (event.target === menu) closeMenu();
+        });
+
+        menu.addEventListener('keydown', (event) => {
+            if (event.key !== 'Tab') return;
+
+            const focusable = Array.from(menu.querySelectorAll('a[href], button:not([disabled])'))
+                .filter((element) => element.getClientRects().length > 0);
+
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+
+        menu.querySelectorAll('[data-menu-link]').forEach((link) => {
             link.addEventListener('click', closeMenu);
         });
 
-        window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
+        const desktop = window.matchMedia('(min-width: 901px)');
+        desktop.addEventListener('change', (event) => {
             if (event.matches) closeMenu();
         });
     }
 
-    /* ---------- Reveal on scroll ---------- */
+    /* ---------- Current section ---------- */
 
-    const revealables = $$('[data-reveal]');
+    const sectionLinks = Array.from(document.querySelectorAll('[data-section-link]'));
+    const sections = [];
 
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-        revealables.forEach((element) => element.classList.add('is-in'));
-    } else {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-in');
-                revealObserver.unobserve(entry.target);
-            });
-        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    sectionLinks.forEach((link) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target && !sections.includes(target)) sections.push(target);
+    });
 
-        revealables.forEach((element) => revealObserver.observe(element));
-    }
+    if (sections.length) {
+        let queued = false;
 
-    /* ---------- Section spy ---------- */
+        const updateCurrent = () => {
+            const header = document.querySelector('.site-header');
+            const offset = (header?.offsetHeight ?? 0) + 120;
+            const position = window.scrollY + offset;
+            let current = null;
 
-    const sectionLinks = $$('[data-section-link]');
-
-    if (sectionLinks.length && 'IntersectionObserver' in window) {
-        const linksBySection = new Map();
-
-        sectionLinks.forEach((link) => {
-            const target = $(link.getAttribute('href'));
-            if (target) linksBySection.set(target, link);
-        });
-
-        if (linksBySection.size) {
-            const spy = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    sectionLinks.forEach((link) => link.removeAttribute('aria-current'));
-                    linksBySection.get(entry.target)?.setAttribute('aria-current', 'location');
-                });
-            }, { rootMargin: '-38% 0px -55% 0px', threshold: 0 });
-
-            linksBySection.forEach((link, section) => spy.observe(section));
-        }
-    }
-
-    /* ---------- Copy email ---------- */
-
-    const copyButton = $('[data-copy]');
-
-    if (copyButton) {
-        const label = $('[data-copy-label]', copyButton);
-        const original = label?.textContent ?? 'Copy email';
-        let resetTimer = 0;
-
-        const copy = async (text) => {
-            if (navigator.clipboard?.writeText) {
-                try {
-                    await navigator.clipboard.writeText(text);
-                    return;
-                } catch {
-                    /* fall through to the legacy path */
+            sections.forEach((section) => {
+                if (section.getBoundingClientRect().top + window.scrollY <= position) {
+                    current = section;
                 }
+            });
+
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                current = sections[sections.length - 1];
             }
 
-            const field = document.createElement('textarea');
-            field.value = text;
-            field.setAttribute('readonly', '');
-            field.style.position = 'fixed';
-            field.style.opacity = '0';
-            document.body.appendChild(field);
-            field.select();
-
-            const copied = document.execCommand('copy');
-            field.remove();
-
-            if (!copied) throw new Error('Copy failed');
+            sectionLinks.forEach((link) => {
+                const isCurrent = current !== null && link.getAttribute('href') === `#${current.id}`;
+                if (isCurrent) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
         };
 
-        copyButton.addEventListener('click', async () => {
-            try {
-                await copy(copyButton.dataset.copy);
-                if (label) label.textContent = 'Copied';
-                copyButton.classList.add('is-copied');
-            } catch {
-                if (label) label.textContent = 'Copy failed';
-            }
+        const onScroll = () => {
+            if (queued) return;
+            queued = true;
+            window.requestAnimationFrame(() => {
+                updateCurrent();
+                queued = false;
+            });
+        };
 
-            window.clearTimeout(resetTimer);
-            resetTimer = window.setTimeout(() => {
-                if (label) label.textContent = original;
-                copyButton.classList.remove('is-copied');
-            }, 1800);
-        });
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        window.addEventListener('load', updateCurrent);
+        updateCurrent();
     }
 
     /* ---------- Print ---------- */
 
-    $$('[data-print]').forEach((button) => {
+    document.querySelectorAll('[data-print]').forEach((button) => {
         button.addEventListener('click', () => window.print());
     });
 })();
