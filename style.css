@@ -1,6 +1,6 @@
 /* =========================================================
    Dhanalakshmi — portfolio
-   White, charcoal and yellow. Poppins / Open Sans.
+   White, charcoal and brick accent. Poppins / Open Sans.
    ========================================================= */
 
 /* ---------- Fonts ---------- */
@@ -48,16 +48,16 @@
 /* ---------- Tokens ---------- */
 
 :root {
-    --ink: #212222;
-    --ink-soft: #3b3c3c;
-    --muted: #676868;
-    --line: #deded9;
-    --line-strong: #b9b9b3;
-    --yellow: #fab702;
-    --yellow-dark: #dda200;
+    --ink: #20211d;
+    --ink-soft: #41423d;
+    --muted: #686a64;
+    --line: #dfddd7;
+    --line-strong: #bbb8af;
+    --accent: #a54a2e;
+    --accent-on-dark: #e89a7a;
     --paper: #ffffff;
-    --wash: #f4f4f1;
-    --footer: #1b1c1c;
+    --wash: #f3f1eb;
+    --footer: #1b1c1a;
     --container: 1180px;
     --pad: clamp(20px, 5vw, 48px);
     --nav-h: 76px;
@@ -89,8 +89,8 @@ body {
 }
 
 ::selection {
-    background: var(--yellow);
-    color: var(--ink);
+    background: var(--accent);
+    color: var(--paper);
 }
 
 img {
@@ -136,7 +136,7 @@ button:focus-visible,
 .menu a:focus-visible,
 .menu button:focus-visible,
 .footer a:focus-visible {
-    outline-color: var(--yellow);
+    outline-color: var(--accent-on-dark);
 }
 
 .container {
@@ -152,8 +152,8 @@ button:focus-visible,
     left: 10px;
     z-index: 100;
     padding: 12px 18px;
-    background: var(--yellow);
-    color: var(--ink);
+    background: var(--accent);
+    color: var(--paper);
     font: 600 14px/1 "Poppins", sans-serif;
     text-decoration: none;
     transform: translateY(-160%);
@@ -180,20 +180,9 @@ button:focus-visible,
 }
 
 .topbar__place {
-    display: flex;
-    align-items: center;
-    gap: 9px;
     margin: 0;
     color: var(--muted);
     font: 500 12.5px/1.2 "Poppins", sans-serif;
-}
-
-.topbar__place::before {
-    content: "";
-    flex: none;
-    width: 6px;
-    height: 6px;
-    background: var(--yellow);
 }
 
 .topbar__contact {
@@ -216,7 +205,7 @@ button:focus-visible,
 .contact-link:hover {
     color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: var(--yellow);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
 }
@@ -257,19 +246,10 @@ button:focus-visible,
 .navbar__name {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
     color: #fff;
     font: 600 21px/1 "Poppins", sans-serif;
     letter-spacing: -0.02em;
     text-decoration: none;
-}
-
-.navbar__name::before {
-    content: "";
-    flex: none;
-    width: 9px;
-    height: 9px;
-    background: var(--yellow);
 }
 
 .primary-nav {
@@ -293,7 +273,7 @@ button:focus-visible,
     bottom: 6px;
     left: 0;
     height: 2px;
-    background: var(--yellow);
+    background: var(--accent-on-dark);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.18s ease;
@@ -325,8 +305,8 @@ button:focus-visible,
 }
 
 .menu-button:hover {
-    border-color: var(--yellow);
-    color: var(--yellow);
+    border-color: var(--accent-on-dark);
+    color: var(--accent-on-dark);
 }
 
 .menu-button__bars {
@@ -392,18 +372,10 @@ button:focus-visible,
 .menu__brand {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
     color: #fff;
     font: 600 20px/1 "Poppins", sans-serif;
     letter-spacing: -0.02em;
     text-decoration: none;
-}
-
-.menu__brand::before {
-    content: "";
-    width: 9px;
-    height: 9px;
-    background: var(--yellow);
 }
 
 .menu__close {
@@ -424,7 +396,7 @@ button:focus-visible,
 }
 
 .menu__close:hover {
-    color: var(--yellow);
+    color: var(--accent-on-dark);
 }
 
 .menu__nav {
@@ -444,7 +416,7 @@ button:focus-visible,
 
 .menu__nav a:hover,
 .menu__nav a[aria-current] {
-    color: var(--yellow);
+    color: var(--accent-on-dark);
 }
 
 .menu__foot {
@@ -463,7 +435,7 @@ button:focus-visible,
 }
 
 .menu__foot a:hover {
-    color: var(--yellow);
+    color: var(--accent-on-dark);
 }
 
 .menu__foot p {
@@ -490,16 +462,16 @@ body.menu-open {
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.button--yellow {
-    border-color: var(--yellow);
-    background: var(--yellow);
-    color: var(--ink);
+.button--accent {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
 }
 
-.button--yellow:hover {
+.button--accent:hover {
     border-color: var(--ink);
     background: var(--ink);
-    color: #fff;
+    color: var(--paper);
 }
 
 .button--outline {
@@ -531,21 +503,22 @@ body.menu-open {
 
 .button--outline-dark:hover {
     background: var(--ink);
-    color: var(--yellow);
+    color: var(--accent);
 }
 
 .text-link {
     display: inline-block;
     margin-top: 26px;
     padding-bottom: 3px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: 2px solid var(--accent);
     color: var(--ink);
     font: 600 14px/1.4 "Poppins", sans-serif;
     text-decoration: none;
 }
 
 .text-link:hover {
-    background: var(--yellow);
+    background: var(--accent);
+    color: var(--paper);
 }
 
 /* ---------- Section types ---------- */
@@ -570,7 +543,7 @@ body.menu-open {
     flex: none;
     width: 22px;
     height: 3px;
-    background: var(--yellow);
+    background: var(--accent);
 }
 
 .section-heading h2 {
@@ -612,20 +585,9 @@ body.menu-open {
 }
 
 .hero__hello {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     margin-bottom: 18px;
     color: var(--ink-soft);
     font: 500 clamp(14px, 1.4vw, 16px)/1.2 "Poppins", sans-serif;
-}
-
-.hero__hello::before {
-    content: "";
-    flex: none;
-    width: 28px;
-    height: 3px;
-    background: var(--yellow);
 }
 
 .hero h1 {
@@ -665,13 +627,12 @@ body.menu-open {
     margin: 0;
     padding: 12px;
     border: 1px solid var(--line);
-    border-top: 4px solid var(--yellow);
     background: var(--paper);
 }
 
 .hero__media img {
     width: 100%;
-    border: 1px solid #ecece8;
+    border: 1px solid var(--line);
 }
 
 .hero__media figcaption {
@@ -773,15 +734,9 @@ body.menu-open {
     place-items: center;
     width: 36px;
     height: 36px;
-    background: var(--yellow);
-    color: var(--ink);
+    background: var(--accent);
+    color: var(--paper);
     font: 600 12.5px/1 "Poppins", sans-serif;
-    transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.service-row:hover .service-row__num {
-    background: var(--ink);
-    color: var(--yellow);
 }
 
 .service-row h3 {
@@ -815,13 +770,12 @@ body.menu-open {
     margin: 0;
     padding: 10px;
     border: 1px solid var(--line);
-    border-top: 4px solid var(--yellow);
     background: var(--paper);
 }
 
 .work__feature-media img {
     width: 100%;
-    border: 1px solid #ecece8;
+    border: 1px solid var(--line);
 }
 
 .work__feature-body h3 {
@@ -870,7 +824,7 @@ body.menu-open {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: left top;
-    border: 1px solid #ecece8;
+    border: 1px solid var(--line);
 }
 
 .project__body {
@@ -902,20 +856,22 @@ body.menu-open {
     color: var(--ink);
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: var(--yellow);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 3px;
     text-underline-offset: 3px;
 }
 
 .work__note a:hover {
-    background: var(--yellow);
+    background: var(--accent);
+    color: var(--paper);
 }
 
 /* ---------- Contact ---------- */
 
 .contact {
     padding-block: clamp(56px, 8vw, 92px);
-    background: var(--yellow);
+    background: var(--accent);
+    color: var(--paper);
 }
 
 .contact__grid {
@@ -926,16 +882,17 @@ body.menu-open {
 }
 
 .contact .section-label {
-    color: var(--ink);
+    color: var(--paper);
 }
 
 .contact .section-label::before {
-    background: var(--ink);
+    background: var(--paper);
 }
 
 .contact h2 {
     max-width: 15ch;
     margin: 14px 0 16px;
+    color: var(--paper);
     font-size: clamp(2rem, 4vw, 3rem);
     letter-spacing: -0.035em;
 }
@@ -943,7 +900,7 @@ body.menu-open {
 .contact p {
     max-width: 52ch;
     margin: 0;
-    color: var(--ink-soft);
+    color: var(--paper);
     font-size: 15.5px;
 }
 
@@ -956,17 +913,40 @@ body.menu-open {
     max-width: 360px;
 }
 
+.contact .button--dark {
+    border-color: var(--paper);
+    background: var(--paper);
+    color: var(--accent);
+}
+
+.contact .button--dark:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.contact .button--outline-dark {
+    border-color: var(--paper);
+    color: var(--paper);
+}
+
+.contact .button--outline-dark:hover {
+    border-color: var(--paper);
+    background: var(--paper);
+    color: var(--accent);
+}
+
 .contact__links {
     display: flex;
     justify-content: space-between;
     gap: 20px;
     margin-top: 8px;
     padding-top: 16px;
-    border-top: 1px solid rgba(33, 34, 34, 0.28);
+    border-top: 1px solid rgba(255, 255, 255, 0.32);
 }
 
 .contact__links a {
-    color: var(--ink);
+    color: var(--paper);
     font: 600 13px/1.4 "Poppins", sans-serif;
     text-decoration: none;
 }
@@ -978,7 +958,7 @@ body.menu-open {
 }
 
 .contact a:focus-visible {
-    outline-color: var(--ink);
+    outline-color: var(--paper);
 }
 
 /* ---------- Footer ---------- */
@@ -997,20 +977,10 @@ body.menu-open {
 }
 
 .footer__name {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     margin-bottom: 14px;
     color: #fff;
     font: 600 23px/1.2 "Poppins", sans-serif;
     letter-spacing: -0.02em;
-}
-
-.footer__name::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    background: var(--yellow);
 }
 
 .footer__brand p:last-child {
@@ -1044,7 +1014,7 @@ body.menu-open {
 }
 
 .footer a:hover {
-    color: var(--yellow);
+    color: var(--accent-on-dark);
     text-decoration: underline;
     text-underline-offset: 3px;
 }

@@ -3,12 +3,12 @@
 Live: [badcapybara.github.io/Mine--Webb](https://badcapybara.github.io/Mine--Webb/)
 
 A hand-built portfolio for Dhanalakshmi, a web design student and front-end
-developer in Chennai. White, charcoal and yellow; Poppins headings and Open Sans
-body text; real project screenshots instead of stock imagery.
+developer in Chennai. White, charcoal and a brick accent; Poppins headings and
+Open Sans body text; real project screenshots instead of stock imagery.
 
 The layout follows the useful bones of [manivasagam.com](http://manivasagam.com/):
 a contact bar, dark navigation, split hero, about section, numbered services,
-project gallery, yellow contact band and dark footer. The content, code and
+project gallery, flat accent contact band and dark footer. The content, code and
 visual details are Dhanalakshmi's own.
 
 > **Branch:** `manivasagam-inspired`. GitHub Pages deploys this branch, not
@@ -36,7 +36,7 @@ portfolio-shot.webp Screenshot of this site, used in the work grid
 vehicle_project.webp, grocerylandingpage.webp
                     Project screenshots
 autocare-hero.webp  Detail crop used in the hero
-favicon.svg         Yellow square with D
+favicon.svg         Accent square with D
 fonts/              Poppins / Open Sans woff2 + OFL licences
 ```
 
