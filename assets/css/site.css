@@ -1,0 +1,38 @@
+/* ------------------------------------------------------------------
+   Small fixes layered on top of the theme CSS.
+   Loaded last so these win.
+   ------------------------------------------------------------------ */
+
+/* The theme ships Bootstrap's `.fade` (opacity: 0) without the matching
+   `.fade.in` rule, so every portfolio tab pane stays invisible. */
+.tab-content>.tab-pane.active {
+    opacity: 1;
+}
+
+/* Caption under a portfolio thumbnail */
+.prtfl-cap {
+    margin: 14px 2px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #6b6b6b;
+}
+
+.prtfl-cap strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+    color: #1c1f23;
+}
+
+/* Portfolio thumbnails: keep the full screenshot rather than cropping it. */
+.portfolio-new .prtfl-bx2>img {
+    display: block;
+    width: 100%;
+}
+
+/* Contact page: the theme points at a banner image that does not exist. */
+.cnt-inf-bx>span {
+    display: inline-block;
+    font-size: 15px;
+    color: #6b6b6b;
+}
